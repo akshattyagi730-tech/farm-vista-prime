@@ -1,4 +1,4 @@
-import { create } from 'zustand' // we'll use React context instead
+// i18n module
 
 export type Language = 'en' | 'hi' | 'ta' | 'te' | 'mr' | 'gu' | 'pa';
 
