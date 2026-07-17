@@ -1,8 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
 
 @layer base {
   :root {
@@ -48,8 +48,8 @@
     --gradient-primary: linear-gradient(135deg, hsl(145 66% 33%), hsl(145 48% 42%));
     --gradient-accent: linear-gradient(135deg, hsl(43 95% 52%), hsl(43 95% 62%));
     --gradient-hero: linear-gradient(135deg, hsl(145 66% 33%), hsl(145 48% 50%));
-    --shadow-card: 0 1px 3px 0 rgba(0,0,0,0.06), 0 1px 2px -1px rgba(0,0,0,0.06);
-    --shadow-card-hover: 0 10px 25px -5px rgba(30,142,62,0.1), 0 4px 10px -3px rgba(0,0,0,0.05);
+    --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
+    --shadow-card-hover: 0 10px 25px -5px rgba(30, 142, 62, 0.1), 0 4px 10px -3px rgba(0, 0, 0, 0.05);
   }
 
   .dark {
@@ -96,6 +96,7 @@
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground font-sans;
     font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
@@ -107,19 +108,24 @@
     @apply bg-card rounded-xl border border-border p-5 transition-all duration-300;
     box-shadow: var(--shadow-card);
   }
+
   .agrimitrr-card:hover {
     box-shadow: var(--shadow-card-hover);
     @apply -translate-y-0.5;
   }
+
   .gradient-primary {
     background: var(--gradient-primary);
   }
+
   .gradient-accent {
     background: var(--gradient-accent);
   }
+
   .gradient-hero {
     background: var(--gradient-hero);
   }
+
   .stat-card {
     @apply agrimitrr-card flex items-center gap-4;
   }
@@ -128,5 +134,131 @@
 @layer utilities {
   .skeleton-pulse {
     @apply animate-pulse bg-muted rounded;
+  }
+
+  /* Glassmorphism */
+  .glass-card {
+    @apply bg-white/70 dark:bg-black/40 backdrop-blur-md border border-white/50 dark:border-white/10 rounded-2xl shadow-sm transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply shadow-md -translate-y-1;
+    border-color: rgba(61, 139, 70, 0.4);
+  }
+
+  /* Hide scrollbar for forecast scroll */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+
+  /* Animations for Background Scene */
+  .animate-drift {
+    animation: drift 40s linear infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin 20s linear infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulseSun 4s infinite alternate;
+  }
+
+  .animate-fly {
+    animation: flyBird linear infinite;
+  }
+
+  .animate-flap {
+    animation: flap 0.3s infinite alternate ease-in-out;
+  }
+
+  .animate-sway {
+    animation: sway 3s ease-in-out infinite alternate;
+  }
+
+  .animate-walk {
+    animation: walkFarmer 20s linear infinite;
+  }
+
+  @keyframes drift {
+    0% {
+      transform: translateX(-20vw);
+    }
+
+    100% {
+      transform: translateX(110vw);
+    }
+  }
+
+  @keyframes spin {
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes pulseSun {
+    100% {
+      box-shadow: 0 0 60px #ffb938, 0 0 120px #ff7a00;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes flap {
+    0% {
+      transform: translateY(0) scaleY(1);
+    }
+
+    100% {
+      transform: translateY(-3px) scaleY(-0.5);
+    }
+  }
+
+  @keyframes flyBird {
+    0% {
+      transform: translateX(-5vw) translateY(0);
+    }
+
+    100% {
+      transform: translateX(110vw) translateY(-50px);
+    }
+  }
+
+  @keyframes sway {
+    0% {
+      transform: rotate(-5deg);
+    }
+
+    100% {
+      transform: rotate(5deg);
+    }
+  }
+
+  @keyframes walkFarmer {
+    0% {
+      transform: translateX(-50px) scaleX(1);
+    }
+
+    49% {
+      transform: translateX(110vw) scaleX(1);
+    }
+
+    50% {
+      transform: translateX(110vw) scaleX(-1);
+    }
+
+    99% {
+      transform: translateX(-50px) scaleX(-1);
+    }
+
+    100% {
+      transform: translateX(-50px) scaleX(1);
+    }
   }
 }

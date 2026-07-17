@@ -16,9 +16,15 @@ export default function DiseaseDetection() {
     setImage(URL.createObjectURL(file));
     setLoading(true);
     setResult(null);
-    const res = await api.detectDisease(file);
-    setResult(res);
-    setLoading(false);
+    try {
+      const res = await api.detectDisease(file);
+      setResult(res);
+    } catch (error) {
+      console.error(error);
+      alert("Failed to connect to the backend or API key missing. Check your backend terminal for errors and ensure GEMINI_API_KEY is placed in .env");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

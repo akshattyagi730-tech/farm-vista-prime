@@ -5,75 +5,104 @@ const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 export const api = {
   getWeather: async () => {
-    await delay(500);
-    return {
-      temperature: 28,
-      condition: 'Partly Cloudy',
-      humidity: 65,
-      windSpeed: 12,
-      rainPrediction: 30,
-      uvIndex: 6,
-      advice: 'Good conditions for irrigation. Consider applying fertilizer in the evening.',
-      forecast: [
-        { day: 'Mon', temp: 29, condition: 'sunny', icon: '☀️' },
-        { day: 'Tue', temp: 27, condition: 'cloudy', icon: '⛅' },
-        { day: 'Wed', temp: 25, condition: 'rainy', icon: '🌧️' },
-        { day: 'Thu', temp: 26, condition: 'cloudy', icon: '⛅' },
-        { day: 'Fri', temp: 30, condition: 'sunny', icon: '☀️' },
-      ],
-    };
+    return new Promise<any>((resolve) => {
+      let lat = 28.6139; // Default to Delhi
+      let lon = 77.2090;
+
+      const fetchWeather = async (latitude: number, longitude: number) => {
+        try {
+          const res = await fetch(`http://localhost:5001/api/weather?lat=${latitude}&lon=${longitude}`);
+          if (!res.ok) throw new Error('Failed to fetch real weather');
+          const data = await res.json();
+          resolve(data);
+        } catch (error) {
+          console.error("Weather error:", error);
+          resolve(null); // Prevent crash if weather goes down
+        }
+      };
+
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (position) => fetchWeather(position.coords.latitude, position.coords.longitude),
+          () => fetchWeather(lat, lon), // fallback if user blocks location
+          { timeout: 5000 } // Don't hang forever
+        );
+      } else {
+        fetchWeather(lat, lon);
+      }
+    });
   },
 
-  detectDisease: async (_image: File) => {
-    await delay(2000);
-    return {
-      cropName: 'Tomato',
-      diseaseName: 'Early Blight',
-      severity: 'Moderate',
-      symptoms: ['Dark brown spots on leaves', 'Concentric rings pattern', 'Yellowing around spots'],
-      treatment: 'Apply Mancozeb 75% WP @ 2.5g/L water. Spray at 10-day intervals.',
-      organicSolution: 'Neem oil spray (5ml/L) + Trichoderma viride application',
-      preventionTips: ['Crop rotation every 2-3 years', 'Remove infected plant debris', 'Ensure proper spacing', 'Avoid overhead irrigation'],
-    };
+  detectDisease: async (image: File) => {
+    const formData = new FormData();
+    formData.append('image', image);
+
+    try {
+      const response = await fetch('http://localhost:5001/api/disease/detect', {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to analyze image from backend');
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.error('Error detecting disease:', error);
+      throw error;
+    }
   },
 
   getMandiPrices: async () => {
-    await delay(500);
-    return [
-      { crop: 'Wheat', icon: '🌾', mandi: 'Azadpur, Delhi', price: 2450, min: 2200, max: 2600, trend: 'up' as const },
-      { crop: 'Rice', icon: '🍚', mandi: 'Karnal, Haryana', price: 3200, min: 2900, max: 3500, trend: 'up' as const },
-      { crop: 'Cotton', icon: '🏵️', mandi: 'Rajkot, Gujarat', price: 6800, min: 6500, max: 7200, trend: 'down' as const },
-      { crop: 'Soybean', icon: '🫘', mandi: 'Indore, MP', price: 4500, min: 4200, max: 4800, trend: 'stable' as const },
-      { crop: 'Sugarcane', icon: '🎋', mandi: 'Muzaffarnagar, UP', price: 350, min: 300, max: 400, trend: 'up' as const },
-      { crop: 'Maize', icon: '🌽', mandi: 'Davangere, Karnataka', price: 2100, min: 1900, max: 2300, trend: 'down' as const },
-    ];
+    let lat = '28.6139'; // Default to Delhi
+    let lon = '77.2090';
+    try {
+      if ("geolocation" in navigator) {
+        const position = await new Promise<GeolocationPosition>((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 4000 });
+        });
+        lat = position.coords.latitude.toString();
+        lon = position.coords.longitude.toString();
+      }
+    } catch(e) {
+      console.log('Location denied or timeout. Using default.');
+    }
+
+    try {
+      const response = await fetch(`http://localhost:5001/api/market?lat=${lat}&lon=${lon}`);
+      if (!response.ok) throw new Error('Failed to fetch market prices');
+      return await response.json();
+    } catch (e) {
+      console.error(e);
+      return [];
+    }
   },
 
   getCropGuide: async () => {
-    await delay(500);
-    return [
-      { name: 'Rice', icon: '🍚', season: 'kharif', duration: '120-150 days', water: 'High' },
-      { name: 'Wheat', icon: '🌾', season: 'rabi', duration: '110-130 days', water: 'Medium' },
-      { name: 'Cotton', icon: '🏵️', season: 'kharif', duration: '150-180 days', water: 'Medium' },
-      { name: 'Sugarcane', icon: '🎋', season: 'annual', duration: '12-18 months', water: 'High' },
-      { name: 'Maize', icon: '🌽', season: 'kharif', duration: '90-120 days', water: 'Medium' },
-      { name: 'Potato', icon: '🥔', season: 'rabi', duration: '80-120 days', water: 'Medium' },
-      { name: 'Tomato', icon: '🍅', season: 'rabi', duration: '60-90 days', water: 'Medium' },
-      { name: 'Onion', icon: '🧅', season: 'rabi', duration: '130-150 days', water: 'Low' },
-      { name: 'Soybean', icon: '🫘', season: 'kharif', duration: '95-110 days', water: 'Medium' },
-      { name: 'Groundnut', icon: '🥜', season: 'kharif', duration: '100-130 days', water: 'Low' },
-      { name: 'Mustard', icon: '🌻', season: 'rabi', duration: '110-140 days', water: 'Low' },
-      { name: 'Banana', icon: '🍌', season: 'annual', duration: '11-14 months', water: 'High' },
-    ];
+    try {
+      const response = await fetch('http://localhost:5001/api/crops');
+      if (!response.ok) throw new Error('Failed to fetch crops');
+      return await response.json();
+    } catch (e) {
+      console.error(e);
+      return [];
+    }
   },
 
-  getRecommendations: async (_data: { location: string; farmSize: string; soilType: string; season: string }) => {
-    await delay(1000);
-    return [
-      { crop: 'Wheat', reason: 'Best suited for your clay soil and rabi season. High market demand.', profitability: 'High', risk: 'Low' },
-      { crop: 'Mustard', reason: 'Excellent for crop rotation. Low water requirement matches your region.', profitability: 'Medium', risk: 'Low' },
-      { crop: 'Potato', reason: 'Good returns in 80-120 days. Suitable for your farm size.', profitability: 'High', risk: 'Medium' },
-    ];
+  getRecommendations: async (data: { location: string; farmSize: string; soilType: string; season: string; lat?: string; lon?: string }) => {
+    try {
+      const response = await fetch('http://localhost:5001/api/recommend', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) throw new Error('Failed to get recommendations');
+      return await response.json();
+    } catch (e) {
+      console.error('Recommendation API error', e);
+      throw e;
+    }
   },
 
   sendAIMessage: async (message: string) => {
@@ -103,5 +132,16 @@ export const api = {
         { id: 6, task: 'Applied organic compost', date: '2026-03-05', crop: 'Wheat' },
       ],
     };
+  },
+
+  getSchemes: async () => {
+    try {
+      const response = await fetch('http://localhost:5001/api/schemes');
+      if (!response.ok) throw new Error('Failed to fetch schemes');
+      return await response.json();
+    } catch (e) {
+      console.error(e);
+      return [];
+    }
   },
 };

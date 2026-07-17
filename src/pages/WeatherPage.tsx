@@ -12,13 +12,24 @@ export default function Weather() {
 
   if (!data) return <div className="space-y-4"><div className="h-48 skeleton-pulse" /><div className="h-32 skeleton-pulse" /></div>;
 
+  const now = new Date();
+  const dateString = now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const timeString = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
   return (
     <div className="max-w-4xl space-y-6">
-      <h1 className="text-2xl font-bold text-foreground">{t('weather')}</h1>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <h1 className="text-2xl font-bold text-foreground">{t('weather')}</h1>
+        <div className="text-left sm:text-right text-muted-foreground">
+          <p className="font-medium text-foreground">{dateString}</p>
+          <p className="text-sm">{timeString}</p>
+        </div>
+      </div>
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="agrimitrr-card gradient-hero text-primary-foreground p-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
+            <p className="text-lg font-medium opacity-90 mb-2">📍 {data.location || 'Delhi, India'}</p>
             <p className="text-6xl font-bold">{data.temperature}°C</p>
             <p className="text-xl mt-1 text-primary-foreground/80">{data.condition}</p>
           </div>
