@@ -15,6 +15,8 @@ import AIAssistant from "./pages/AIAssistant";
 import GovernmentSchemes from "./pages/GovernmentSchemes";
 import SettingsPage from "./pages/SettingsPage";
 import NotFound from "./pages/NotFound";
+import AnimalHusbandry from "./pages/AnimalHusbandry";
+import DDKisan from "./pages/DDKisan";
 
 const queryClient = new QueryClient();
 
@@ -35,6 +37,8 @@ const App = () => (
               <Route path="/farming-calendar" element={<FarmingCalendar />} />
               <Route path="/ai-assistant" element={<AIAssistant />} />
               <Route path="/government-schemes" element={<GovernmentSchemes />} />
+              <Route path="/animal-husbandry" element={<AnimalHusbandry />} />
+              <Route path="/dd-kisan" element={<DDKisan />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

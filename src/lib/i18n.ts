@@ -75,6 +75,8 @@ const translations: Record<Language, Record<string, string>> = {
     news: 'News',
     calendar: 'Calendar',
     uvIndex: 'UV Index',
+    animalHusbandry: 'Animal Husbandry',
+    ddKisan: 'DD Kisan',
   },
   hi: {
     dashboard: 'डैशबोर्ड',
@@ -138,6 +140,8 @@ const translations: Record<Language, Record<string, string>> = {
     news: 'ख़बरें',
     calendar: 'कैलेंडर',
     uvIndex: 'यूवी इंडेक्स',
+    animalHusbandry: 'पशुपालन',
+    ddKisan: 'डीडी किसान',
   },
   ta: {
     dashboard: 'டாஷ்போர்டு', diseaseDetection: 'நோய் கண்டறிதல்', weather: 'வானிலை', cropGuide: 'பயிர் வழிகாட்டி',
@@ -162,6 +166,7 @@ const translations: Record<Language, Record<string, string>> = {
     kharif: 'கரிப்', rabi: 'ரபி', annual: 'ஆண்டு', all: 'அனைத்தும்', language: 'மொழி',
     darkMode: 'இருண்ட பயன்முறை', voiceAssistant: 'குரல் உதவியாளர்', market: 'சந்தை',
     news: 'செய்திகள்', calendar: 'நாள்காட்டி', uvIndex: 'யூவி குறியீடு',
+    animalHusbandry: 'கால்நடை வளர்ப்பு', ddKisan: 'டிடி கிசான்',
   },
   te: {
     dashboard: 'డ్యాష్‌బోర్డ్', diseaseDetection: 'వ్యాధి గుర్తింపు', weather: 'వాతావరణం', cropGuide: 'పంట గైడ్',
@@ -184,6 +189,7 @@ const translations: Record<Language, Record<string, string>> = {
     kharif: 'ఖరీఫ్', rabi: 'రబీ', annual: 'వార్షిక', all: 'అన్నీ', language: 'భాష',
     darkMode: 'డార్క్ మోడ్', voiceAssistant: 'వాయిస్ అసిస్టెంట్', market: 'మార్కెట్',
     news: 'వార్తలు', calendar: 'క్యాలెండర్', uvIndex: 'యూవీ ఇండెక్స్',
+    animalHusbandry: 'పశు పోషణ', ddKisan: 'డిడి కిసాన్',
   },
   mr: {
     dashboard: 'डॅशबोर्ड', diseaseDetection: 'रोग ओळख', weather: 'हवामान', cropGuide: 'पीक मार्गदर्शक',
@@ -206,6 +212,7 @@ const translations: Record<Language, Record<string, string>> = {
     kharif: 'खरीप', rabi: 'रब्बी', annual: 'वार्षिक', all: 'सर्व', language: 'भाषा',
     darkMode: 'डार्क मोड', voiceAssistant: 'व्हॉइस असिस्टंट', market: 'बाजार',
     news: 'बातम्या', calendar: 'दिनदर्शिका', uvIndex: 'यूव्ही इंडेक्स',
+    animalHusbandry: 'पशुपालन', ddKisan: 'डीडी किसान',
   },
   gu: {
     dashboard: 'ડેશબોર્ડ', diseaseDetection: 'રોગ શોધ', weather: 'હવામાન', cropGuide: 'પાક માર્ગદર્શિકા',
@@ -228,6 +235,7 @@ const translations: Record<Language, Record<string, string>> = {
     kharif: 'ખરીફ', rabi: 'રવી', annual: 'વાર્ષિક', all: 'બધા', language: 'ભાષા',
     darkMode: 'ડાર્ક મોડ', voiceAssistant: 'વોઇਸ આસિસ્ટન્ટ', market: 'બજાર',
     news: 'સમાચાર', calendar: 'કેલેન્ડર', uvIndex: 'યુવી ઇન્ડેક્સ',
+    animalHusbandry: 'પશુપાલન', ddKisan: 'ડીડી કિસાન',
   },
   pa: {
     dashboard: 'ਡੈਸ਼ਬੋਰਡ', diseaseDetection: 'ਰੋਗ ਪਛਾਣ', weather: 'ਮੌਸਮ', cropGuide: 'ਫਸਲ ਗਾਈਡ',
@@ -251,6 +259,7 @@ const translations: Record<Language, Record<string, string>> = {
     kharif: 'ਖ਼ਰੀਫ਼', rabi: 'ਰਬੀ', annual: 'ਸਲਾਨਾ', all: 'ਸਭ', language: 'ਭਾਸ਼ਾ',
     darkMode: 'ਡਾਰਕ ਮੋਡ', voiceAssistant: 'ਵੌਇਸ ਅਸਿਸਟੈਂਟ', market: 'ਮੰਡੀ',
     news: 'ਖ਼ਬਰਾਂ', calendar: 'ਕੈਲੰਡਰ', uvIndex: 'ਯੂਵੀ ਇੰਡੈਕਸ',
+    animalHusbandry: 'ਪਸ਼ੂ ਪਾਲਣ', ddKisan: 'ਡੀਡੀ ਕਿਸਾਨ',
   },
 };
 

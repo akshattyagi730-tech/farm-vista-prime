@@ -49,23 +49,7 @@ export default function AnimatedBackground() {
       <div className="absolute bottom-[5%] -left-[10vw] w-[150vw] h-[30vh] bg-green-700/40 dark:bg-green-900/30 rounded-t-[50%]" />
       <div className="absolute -bottom-[5%] -left-[20vw] w-[150vw] h-[25vh] bg-green-800/50 dark:bg-green-950/50 rounded-t-[50%]" />
 
-      {/* Farmer Walking */}
-      <div className="absolute bottom-[40px] w-full h-[100px] z-10 pointer-events-none">
-        <div className="absolute left-0 bottom-0 w-[50px] h-[90px] animate-walk">
-          <svg viewBox="0 0 50 90" fill="none" stroke="#2c3e2f" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="dark:stroke-slate-300">
-            <circle cx="25" cy="15" r="8" fill="#e8b84b" stroke="none"/>
-            <path d="M15 15 Q 25 5 35 15 Q 25 10 15 15" fill="#d4a017" stroke="none"/>
-            <line x1="25" y1="23" x2="25" y2="50"/>
-            <path d="M25 30 L 15 45 L 5 40"/>
-            <path d="M25 30 L 35 45 L 45 40"/>
-            <line x1="45" y1="20" x2="5" y2="60" stroke="#8b5a2b" strokeWidth="3"/>
-            <path d="M5 60 L 0 65 L 10 70 Z" fill="#576d5b" stroke="none"/>
-            <path d="M25 50 L 18 70 L 22 70 L 25 60 L 28 70 L 32 70 Z" fill="#faf6ee" stroke="currentColor"/>
-            <line x1="20" y1="70" x2="16" y2="85"/>
-            <line x1="30" y1="70" x2="34" y2="85"/>
-          </svg>
-        </div>
-      </div>
+
 
       {/* Crop Stalks */}
       <div className="absolute bottom-0 left-0 w-full h-[80px] flex justify-around items-end overflow-hidden">

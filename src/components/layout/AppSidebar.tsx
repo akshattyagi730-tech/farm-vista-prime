@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, Bug, Cloud, BookOpen, Brain, Store, Newspaper,
-  BugOff, CalendarDays, Users, Bot, TestTube, Landmark, Settings, Sprout
+  BugOff, CalendarDays, Users, Bot, TestTube, Landmark, Settings, Sprout, ShieldPlus, Youtube, User
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
@@ -19,7 +19,9 @@ const menuItems = [
   { key: 'farmingCalendar', url: '/farming-calendar', icon: CalendarDays },
   { key: 'aiAssistant', url: '/ai-assistant', icon: Bot },
   { key: 'governmentSchemes', url: '/government-schemes', icon: Landmark },
-  { key: 'settings', url: '/settings', icon: Settings },
+  { key: 'animalHusbandry', url: '/animal-husbandry', icon: ShieldPlus },
+  { key: 'ddKisan', url: '/dd-kisan', icon: Youtube },
+  { key: 'profile', url: '/settings', icon: User, label: 'Profile' },
 ];
 
 export function AppSidebar() {
@@ -34,7 +36,12 @@ export function AppSidebar() {
         <div className="w-9 h-9 rounded-lg gradient-primary flex items-center justify-center flex-shrink-0">
           <Sprout className="w-5 h-5 text-primary-foreground" />
         </div>
-        {!collapsed && <span className="font-bold text-lg text-foreground tracking-tight">Agrimitrr</span>}
+        {!collapsed && (
+          <div className="flex flex-col">
+            <span className="font-bold text-lg text-foreground tracking-tight leading-tight">AgriMitrr</span>
+            <span className="text-[10px] text-muted-foreground font-semibold uppercase">Your Farming Friend</span>
+          </div>
+        )}
       </div>
       <SidebarContent className="px-2 py-3">
         <SidebarGroup>
@@ -50,7 +57,7 @@ export function AppSidebar() {
                       activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-semibold"
                     >
                       <item.icon className="w-5 h-5 flex-shrink-0" />
-                      {!collapsed && <span>{t(item.key)}</span>}
+                      {!collapsed && <span>{item.label || t(item.key)}</span>}
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

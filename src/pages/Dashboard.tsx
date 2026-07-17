@@ -2,7 +2,7 @@ import { useI18n } from "@/lib/i18n";
 import { api } from "@/lib/api";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Sprout, AlertTriangle, TrendingUp, Cloud, Droplets, Wind, Camera, BookOpen, Mic, Store, CalendarDays, ShieldAlert, ArrowUpRight, ArrowDownRight, Info } from "lucide-react";
+import { Sprout, AlertTriangle, TrendingUp, Cloud, Droplets, Wind, Camera, BookOpen, Mic, Store, CalendarDays, ShieldAlert, ArrowUpRight, ArrowDownRight, Info, Landmark, ShieldPlus, Youtube } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const fadeIn = (i: number) => ({ initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 }, transition: { delay: i * 0.1, duration: 0.5 } });
@@ -30,6 +30,9 @@ export default function Dashboard() {
     { key: 'mandiPrices', label: 'Mandi Prices', icon: Store, url: '/mandi-prices' },
     { key: 'calendar', label: 'Calendar', icon: CalendarDays, url: '/farming-calendar' },
     { key: 'voiceAssistant', label: 'Ask AI', icon: Mic, url: '/ai-assistant' },
+    { key: 'governmentSchemes', label: 'Schemes', icon: Landmark, url: '/government-schemes' },
+    { key: 'animalHusbandry', label: 'Livestock', icon: ShieldPlus, url: '/animal-husbandry' },
+    { key: 'ddKisan', label: 'DD Kisan', icon: Youtube, url: '/dd-kisan' },
   ];
 
   return (

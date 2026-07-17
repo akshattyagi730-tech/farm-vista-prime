@@ -106,14 +106,25 @@ export const api = {
   },
 
   sendAIMessage: async (message: string) => {
-    await delay(1500);
-    const responses: Record<string, string> = {
-      default: "I can help you with crop management, disease identification, weather advice, and market prices. What would you like to know?",
-    };
-    if (message.toLowerCase().includes('weather')) return { reply: "Based on current conditions, expect partly cloudy skies with 28°C temperature. Good for field work today!" };
-    if (message.toLowerCase().includes('price') || message.toLowerCase().includes('mandi')) return { reply: "Current wheat prices are ₹2,450/quintal at Azadpur Mandi. Prices have been trending upward this week." };
-    if (message.toLowerCase().includes('disease') || message.toLowerCase().includes('pest')) return { reply: "Upload a photo of the affected crop for accurate diagnosis. Common issues this season include early blight in tomatoes and aphid attacks on mustard." };
-    return { reply: responses.default };
+    try {
+      const response = await fetch('http://localhost:5001/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ message }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to communicate with AI Assistant');
+      }
+
+      const data = await response.json();
+      return { reply: data.response };
+    } catch (error) {
+      console.error('AI Assistant chat error:', error);
+      return { reply: 'Sorry, I am having trouble connecting to my brain right now. Please ensure the backend server is running.' };
+    }
   },
 
   getCalendarTasks: async () => {

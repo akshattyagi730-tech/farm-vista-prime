@@ -2,7 +2,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "./AppSidebar";
 import { useI18n, languageNames, type Language } from "@/lib/i18n";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun, Leaf, User } from "lucide-react";
 import { useState } from "react";
 import AnimatedBackground from "./AnimatedBackground";
 
@@ -22,7 +22,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <AppSidebar />
         <div className="flex-1 flex flex-col min-w-0">
           <header className="h-16 flex items-center justify-between px-4 sticky top-0 z-20 glass-card rounded-none border-t-0 border-x-0 shadow-sm mx-0 bg-white/40 dark:bg-black/30">
-            <SidebarTrigger className="text-foreground" />
+            <div className="flex items-center gap-4">
+              <SidebarTrigger className="text-foreground" />
+              <a href="/" className="hidden sm:flex flex-col hover:opacity-90">
+                <span className="font-bold text-lg text-green-700 dark:text-green-400 leading-tight flex items-center gap-1.5"><Leaf className="w-5 h-5 text-green-600" /> AgriMitrr</span>
+                <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Your Farming Friend</span>
+              </a>
+            </div>
             <div className="flex items-center gap-3">
               <Select value={language} onValueChange={(v) => setLanguage(v as Language)}>
                 <SelectTrigger className="w-32 h-9 text-sm glass-card bg-white/60 dark:bg-black/40 border-0 shadow-none">
@@ -70,8 +76,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                <span className="text-[10px] font-semibold">Market</span>
              </a>
              <a href="/settings" className="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400">
-               <svg viewBox="0 0 24 24" className="w-6 h-6 fill-none stroke-current stroke-2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-               <span className="text-[10px] font-semibold">Settings</span>
+               <User className="w-6 h-6" />
+               <span className="text-[10px] font-semibold">Profile</span>
              </a>
           </nav>
         </div>
